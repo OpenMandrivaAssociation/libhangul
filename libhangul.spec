@@ -11,6 +11,11 @@ Group:		System/Internationalization
 Url:		https://kldp.net/projects/hangul/
 Source0:	http://kldp.net/frs/download.php/4618/%{name}-%{version}.tar.gz
 
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 %description
 libhangul is a generalized and portable library for processing hangul.
 
