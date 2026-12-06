@@ -4,18 +4,17 @@
 
 Summary:	A generalized and portable library for hangul
 Name:		libhangul
-Version:	0.1.0
-Release:	7
-License:	LGPLv2+
+Version:	0.2.0
+Release:	1
+License:	LGPL-2.1-or-later
 Group:		System/Internationalization
-Url:		https://kldp.net/projects/hangul/
-Source0:	http://kldp.net/frs/download.php/4618/%{name}-%{version}.tar.gz
+Url:		https://github.com/libhangul/libhangul
+Source0:	https://github.com/libhangul/libhangul/archive/refs/tags/%{name}-%{version}.tar.gz
+BuildRequires:  gettext-devel, automake, autoconf
+BuildRequires:  slibtool, libtool-autoconf-macros
+BuildRequires:  make
 
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
-BuildRequires:	make
+
 %description
 libhangul is a generalized and portable library for processing hangul.
 
@@ -54,14 +53,16 @@ Headers of %{name} for development.
 #----------------------------------------------------------------------------
 
 %prep
-%setup -q
+%autosetup -n libhangul-%{name}-%{version}
+touch ChangeLog
 
 %build
-%configure2_5x --disable-static
+export LIBTOOLIZE=slibtoolize
+autoreconf -fi
+%configure
 %make
 
 %install
 %makeinstall_std
 
 %find_lang %{name}
-
